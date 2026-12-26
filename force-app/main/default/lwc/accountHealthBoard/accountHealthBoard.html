@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Renewal Rescue: which customers need help?" icon-name="standard:account">
+        <lightning-button slot="actions" label="Refresh" icon-name="utility:refresh" onclick={loadBoard}></lightning-button>
+
+        <div class="slds-var-p-horizontal_medium slds-is-relative">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading accounts"></lightning-spinner>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error" role="alert">{errorMessage}</p>
+            </template>
+
+            <div class="slds-grid slds-gutters slds-var-m-bottom_medium">
+                <template for:each={tiles} for:item="tile">
+                    <div key={tile.label} class="slds-col slds-size_1-of-3">
+                        <div class="slds-box slds-text-align_center">
+                            <p class="slds-text-heading_large">{tile.count}</p>
+                            <p>{tile.label}</p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <lightning-datatable
+                key-field="id"
+                data={rows}
+                columns={columns}
+                hide-checkbox-column
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+        </div>
+
+        <p slot="footer">
+            Scores come from fixed rules in Apex. The SalesRep agent uses the same rules, so both give the same score.
+        </p>
+    </lightning-card>
+</template>

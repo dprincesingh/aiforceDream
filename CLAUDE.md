@@ -117,13 +117,31 @@ research/
 
 The main tracker is a **Google Sheet** owned by the user. Link: https://docs.google.com/spreadsheets/d/1_V9DR30zE538B31HvoeOlmn-ZaVdB_XaoNT7S9Z0FKY/edit?gid=963889625
 
-Suggested columns (keep the same order in markdown tables and CSV exports):
+File name: **"Salesforce AI force Research"**. Read it with the Google Drive connector (file ID `1_V9DR30zE538B31HvoeOlmn-ZaVdB_XaoNT7S9Z0FKY`).
 
-`ID | Feature | Product Area | Announced At | Status | Release | Dev Impact | Try in Dev Org? | Priority | Source URL | Checked On | Notes`
+**Structure (seen 2026-12-19):** one tab per topic. Every tab has the same 4 columns:
 
-- Values for **Status**: `GA`, `Beta`, `Pilot`, `Roadmap`, `Needs verification`
-- Values for **Priority**: `High`, `Medium`, `Low`
-- The markdown notes in `research/` hold the details. The sheet is the summary. Keep the `ID` the same in both.
+`Information | Key Notes | Limitations | Date`
+
+| Tab | State on 2026-12-19 |
+|---|---|
+| Agentforce | Filled in: what Agentforce is, how an agent works, the SalesRep agent, account health check, follow-up task, Renewal Rescue app (`accountHealthBoard`), a table of SalesRep jobs and actions, "the main idea" |
+| ChatgptForce | Headers only |
+| Claudeforce | Headers only |
+| Slackforce | Headers only |
+| AgentForce Coworker | Headers only |
+| Headless Toolkit | Headers only |
+| Data 360 | Headers only |
+
+**Writing style used in the sheet** (match it):
+- Short, plain English. One idea per row. No marketing words.
+- *Information* = the topic or question. *Key Notes* = what it is or does. *Limitations* = what it cannot do, risks, conditions.
+- *Date* = when it is available or when we did it, e.g. "Available now", "GA October 2026", "17 Dec 2026".
+- Keep status words (GA / Beta / Pilot / Roadmap) inside *Date* or *Key Notes*. The sheet has no status column.
+
+**Rules**
+- The markdown notes in `research/` hold the details and the source URLs. The sheet is the short summary.
+- Draft new rows in `research/sheet-drafts/<tab>.md` first, using the same 4 columns.
 - Claude must not create, change or delete anything in the Google Sheet without the user asking first.
 
 ---
